@@ -32,7 +32,11 @@
     <section id="intro" class="screen">
       <h1>Parkour sandbox</h1>
       <div>
-        <p>Steer with your left thumb. Draw moves with your right.</p>
+        <div id="intro-stick" role="group" aria-label="Joystick side">
+          <button type="button" data-value="left">Joystick left</button>
+          <button type="button" data-value="right">Joystick right</button>
+        </div>
+        <p id="intro-text"></p>
         <ul id="intro-moves"></ul>
         <button id="start" class="main" type="button">Start running</button>
         <p class="keys">Keyboard: WASD to run, Space to jump, Shift to dash, C to slide</p>

@@ -148,6 +148,15 @@ class Sandbox {
     });
 
     this.drawIntro();
+    for (const b of $('intro-stick').querySelectorAll('button')) {
+      b.onclick = () => {
+        this.save.stick = this.controls.side = b.dataset.value as 'left' | 'right';
+        store(this.save);
+        this.sound.tap();
+        this.showSide();
+      };
+    }
+    this.showSide();
     this.pilot = new Pilot(this.runner);
     this.settle();
     requestAnimationFrame(this.frame);
@@ -155,6 +164,12 @@ class Sandbox {
 
   private learn(): void {
     this.caster.learn(this.book.known(['jump', 'dash', 'slide']));
+  }
+
+  private showSide(): void {
+    const { stick } = this.save;
+    for (const b of $('intro-stick').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.value === stick));
+    $('intro-text').textContent = `Steer with your ${stick} thumb. Draw moves with your ${stick === 'left' ? 'right' : 'left'}.`;
   }
 
   private drawIntro(): void {

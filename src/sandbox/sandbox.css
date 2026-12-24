@@ -173,6 +173,10 @@ body {
     display: none;
   }
 }
+#intro-stick {
+  display: flex;
+  gap: 8px;
+}
 #intro-moves {
   display: flex;
   gap: 26px;
