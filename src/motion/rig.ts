@@ -56,8 +56,8 @@ export const BONES: readonly [Joint, Joint, number][] = [
 
 const THIGH = 0.47;
 const SHIN = 0.47;
-const UPPER_ARM = 0.31;
-const FOREARM = 0.3;
+const UPPER_ARM = 0.285;
+const FOREARM = 0.285;
 const FOOT = 0.17;
 const ANKLE = 0.07;
 
@@ -135,6 +135,8 @@ export class Rig {
   readonly joints = Object.fromEntries(JOINTS.map((j) => [j, new Vector3()])) as Record<Joint, Vector3>;
   /** Which way the head faces, for drawing the visor. */
   readonly gaze = new Quaternion();
+  /** How the hips and the chest are turned, for a body with a front and a back. */
+  readonly turns = { pelvis: new Quaternion(), chest: new Quaternion() };
   /** Set for one step when a foot comes down. */
   step: 'L' | 'R' | null = null;
 
@@ -157,6 +159,10 @@ export class Rig {
   constructor(private readonly runner: Runner) {
     this.pose();
     Object.assign(this.cur, this.want);
+  }
+
+  get grounded(): boolean {
+    return this.runner.grounded;
   }
 
   /** Snap to the current pose, after a respawn. */
@@ -658,7 +664,7 @@ export class Rig {
     this.leg(lead, mix(1.5, 0.75, fall) + pedal, 0.06 + 0.12 * fall, mix(1.65, 1.05, fall), 0.2);
     this.leg(trail, mix(-0.75, -0.05, fall) - pedal, 0.05 + 0.14 * fall, mix(0.4, 1, fall), 0.9);
     this.arm(lead, mix(-0.95, 0.35, fall) + pedal, mix(0.25, 1.45, fall), mix(0.7, 0.5, fall));
-    this.arm(trail, mix(2.5, 0.75, fall) - pedal, mix(0.15, 1.3, fall), mix(0.5, 0.55, fall));
+    this.arm(trail, mix(1.7, 0.75, fall) - pedal, mix(0.3, 1.3, fall), mix(0.95, 0.55, fall));
   }
 
   // --- From angles to positions ----------------------------------------------------------
@@ -675,8 +681,8 @@ export class Rig {
     j.chest.set(0, 0.3, 0).applyQuaternion(pelvisTurn).add(j.pelvis);
     j.neck.set(0, 0.23, 0).applyQuaternion(chestTurn).add(j.chest);
     j.head.set(0, 0.2, 0.02).applyQuaternion(headTurn.clone().slerp(chestTurn, 0.45)).add(j.neck);
-    j.shoulderL.set(0.19, 0.17, 0).applyQuaternion(chestTurn).add(j.chest);
-    j.shoulderR.set(-0.19, 0.17, 0).applyQuaternion(chestTurn).add(j.chest);
+    j.shoulderL.set(0.205, 0.165, 0).applyQuaternion(chestTurn).add(j.chest);
+    j.shoulderR.set(-0.205, 0.165, 0).applyQuaternion(chestTurn).add(j.chest);
     j.hipL.set(0.1, -0.03, 0).applyQuaternion(pelvisTurn).add(j.pelvis);
     j.hipR.set(-0.1, -0.03, 0).applyQuaternion(pelvisTurn).add(j.pelvis);
 
@@ -699,6 +705,8 @@ export class Rig {
     for (const name of JOINTS) if (!name.startsWith('toe')) j[name].applyMatrix4(m);
     const facing = whole.clone().multiply(spin);
     this.gaze.copy(facing).multiply(headTurn);
+    this.turns.pelvis.copy(facing).multiply(pelvisTurn);
+    this.turns.chest.copy(facing).multiply(chestTurn);
 
     this.touch(j.shoulderL, j.elbowL, j.handL, UPPER_ARM, FOREARM, this.plants.handL);
     this.touch(j.shoulderR, j.elbowR, j.handR, UPPER_ARM, FOREARM, this.plants.handR);

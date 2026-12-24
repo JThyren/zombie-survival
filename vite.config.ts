@@ -6,5 +6,6 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 export default defineConfig({
   base: './',
   plugins: [viteSingleFile()],
+  assetsInclude: ['**/*.bin'],
   build: { target: 'es2022', assetsInlineLimit: 1_000_000 },
 });

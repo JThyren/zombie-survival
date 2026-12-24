@@ -132,7 +132,7 @@ describe('the course', () => {
       // Limbs keep their length, and nothing strays far from the body.
       expect(j.hipL.distanceTo(j.kneeL)).toBeCloseTo(0.47, 2);
       expect(j.kneeL.distanceTo(j.footL)).toBeCloseTo(0.47, 2);
-      expect(j.shoulderR.distanceTo(j.elbowR)).toBeCloseTo(0.31, 2);
+      expect(j.shoulderR.distanceTo(j.elbowR)).toBeCloseTo(0.285, 2);
       for (const name of JOINTS) worst = Math.max(worst, Math.hypot(j[name].x - r.x, j[name].y - r.y - 0.9, j[name].z - r.z));
       if (r.mode === 'ground' && r.rolling === 0) {
         steps++;

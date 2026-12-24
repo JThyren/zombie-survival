@@ -24,6 +24,10 @@ On a computer: WASD or arrow keys to run, draw with the mouse. Space jumps,
 Shift dashes. In the sandbox C slides and R restarts; in the arena 1-4 cast the
 runes you have found and P pauses.
 
+`npm run dev` and then `/rooftop.html` shows the look the course is being rebuilt in: two
+rooftops in the rain with a clothed runner (`src/view/night`, `src/view/body.ts`). It is a
+still picture for now; the playable sandbox does not use it yet.
+
 ## Check it
 
 ```sh

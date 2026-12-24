@@ -34,7 +34,7 @@ with buttons, it is probably not the feature to build next.
 | Camera | Follows behind by itself; high angle as an option | Both thumbs are busy, so nobody can steer it. To be settled by playing |
 | Gestures | Players draw their own shapes | The hook of the game |
 | Structure | Short runs with permanent upgrades | Suits a phone and needs less content to be fun |
-| Setting | Neon fantasy | Runes of light make the controls part of the world |
+| Setting | A realistic city of the future on a rainy night | You run on real rooftops; neon only comes from signs, windows and traffic. Glowing blocks were tried and rejected. First picture: `rooftop.html` |
 | Joystick | Left or right, set by the player | Both hands are supported equally |
 | Platform | Web first, one HTML file | Playable on any phone straight away; can be wrapped as an app later |
 
