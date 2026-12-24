@@ -7,12 +7,12 @@ export const MOVE_INFO: Record<Command, RuneInfo> = {
   jump: {
     name: 'Jump',
     blurb: 'Again in the air to flip. On a wall to kick off it.',
-    color: '#8ff5dc',
+    color: '#7dffb8',
     suggestions: ['flickUp', 'caret', 'tap'],
   },
   dash: {
     name: 'Dash',
-    blurb: 'A burst of speed where you steer. Homes in on lanterns.',
+    blurb: 'A burst of speed where you steer. Homes in on drones.',
     color: '#5ff0ff',
     suggestions: ['flickRight', 'flickLeft', 'wave'],
   },

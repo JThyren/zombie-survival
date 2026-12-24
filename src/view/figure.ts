@@ -158,8 +158,8 @@ export class Figure {
     private readonly runner: Runner,
   ) {
     this.sticks = new Sticks(
-      new MeshLambertMaterial({ emissive: '#5d6b66', emissiveIntensity: 0.55 }),
-      new MeshLambertMaterial({ color: PALETTE.bone, emissive: '#5d6b66', emissiveIntensity: 0.55 }),
+      new MeshLambertMaterial({ emissive: '#8f97a8', emissiveIntensity: 0.75 }),
+      new MeshLambertMaterial({ color: PALETTE.bone, emissive: '#c3cad8', emissiveIntensity: 0.75 }),
       true,
     );
     this.sticks.shadows(true);
@@ -177,7 +177,7 @@ export class Figure {
       this.group.add(sticks.group);
     }
 
-    const cloth = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide, emissive: PALETTE.scarf, emissiveIntensity: 0.35 });
+    const cloth = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide, emissive: PALETTE.scarf, emissiveIntensity: 0.6 });
     for (const seed of [0, 1]) {
       const ribbon = new Ribbon(seed ? 9 : 12, cloth);
       ribbon.mesh.castShadow = true;

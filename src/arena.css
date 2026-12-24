@@ -1,0 +1,28 @@
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('./assets/fonts/grenze-gotisch-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Grenze';
+  src: url('./assets/fonts/grenze-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Grenze';
+  src: url('./assets/fonts/grenze-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+}
+
+:root {
+  --void: #03090c;
+  --stone: #0d2125;
+  --edge: #2b6e67;
+  --mint: #9dffe4;
+  --bone: #f3ffe9;
+  --dim: #a9cbc2;
+  --gold: #ffd98a;
+  --hostile: #ff6f97;
+  --title: 'Grenze Gotisch', 'Grenze', serif;
+  --text: 'Grenze', Georgia, serif;
+}

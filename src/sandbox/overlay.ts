@@ -34,20 +34,20 @@ export class Overlay {
 
     if (stick) {
       c.lineWidth = 2;
-      c.strokeStyle = 'rgba(214,255,243,.5)';
-      c.fillStyle = 'rgba(4,20,26,.25)';
+      c.strokeStyle = 'rgba(190,240,255,.5)';
+      c.fillStyle = 'rgba(12,7,34,.3)';
       c.beginPath();
       c.arc(stick.ox, stick.oy, 52, 0, Math.PI * 2);
       c.fill();
       c.stroke();
-      c.fillStyle = 'rgba(214,255,243,.85)';
+      c.fillStyle = 'rgba(190,240,255,.85)';
       c.beginPath();
       c.arc(stick.x, stick.y, 21, 0, Math.PI * 2);
       c.fill();
     }
     if (stroke && stroke.points.length > 1) {
       // Only the newest part: with chained moves the whole path would be a tangle.
-      strokeLight(c, tracePath(stroke.points.slice(-26)), '#ffe2a0', 4, 0.8);
+      strokeLight(c, tracePath(stroke.points.slice(-26)), '#c9f7ff', 4, 0.8);
     }
     for (const p of this.pops) {
       p.life -= dt * 3.4;

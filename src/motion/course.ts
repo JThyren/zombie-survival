@@ -5,7 +5,7 @@ import type { Block, BlockKind, Gate, Lantern, Level, Mote } from './level';
  * looping course that asks for each move in turn and then mixes them.
  */
 
-const DEEP = -40;
+const DEEP = -75;
 const NORTH = Math.PI;
 const EAST = Math.PI / 2;
 const SOUTH = 0;
@@ -131,7 +131,7 @@ export function buildCourse(): Level {
     { x: 1, y: 1, z: -137.5, yaw: EAST, hint: 'Run straight at the blocks to climb them.' },
     { x: 28, y: 8.2, z: -137.5, yaw: EAST, hint: '{slide} down the ramp under the beams, then {jump}.' },
     { x: 86, y: 0.2, z: -138, yaw: SOUTH, hint: 'Run up the wall, then {jump} to kick from side to side.' },
-    { x: 86, y: 9, z: -121, yaw: SOUTH, hint: '{jump}, then {dash} at each lantern. Every one gives your dash back.' },
+    { x: 86, y: 9, z: -121, yaw: SOUTH, hint: '{jump}, then {dash} at each drone. Every hit gives your dash back.' },
     { x: 86, y: 6, z: -76, yaw: SOUTH, hint: 'Long drop. {jump}, then {slide} in the air to dive and roll out of it.' },
     { x: 86, y: -3, z: -47, yaw: WEST, hint: '{jump} from pillar to pillar. Keep moving.' },
     { x: 43.5, y: -0.8, z: -33, yaw: WEST, hint: '{slide} under the beam, then {dash} and {jump} over the last gap.' },

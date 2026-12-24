@@ -45,7 +45,7 @@ export class Effects {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
       const v = speed * (0.3 + Math.random() * 0.7);
-      this.pools.dust.add(x, y + 0.08, z, vx + Math.cos(a) * v, 0.4 + Math.random() * 1.5, vz + Math.sin(a) * v, 0.35 + Math.random() * 0.35, '#cfeee8', -1.5);
+      this.pools.dust.add(x, y + 0.08, z, vx + Math.cos(a) * v, 0.4 + Math.random() * 1.5, vz + Math.sin(a) * v, 0.35 + Math.random() * 0.35, '#b9b8ff', -1.5);
     }
   }
 

@@ -29,7 +29,7 @@ const TRICK_NAMES: Partial<Record<Trick, string>> = {
   wallrun: 'Wall run',
   walljump: 'Wall kick',
   mantle: 'Pull-up',
-  lantern: 'Lantern',
+  lantern: 'Drone hit',
 };
 
 const SHARPEST = (): number => Math.min(2, devicePixelRatio || 1);
@@ -342,7 +342,7 @@ class Sandbox {
             fx.dust(r.x, r.y, r.z, 7, 2.4);
             break;
           case 'flip':
-            fx.ring(r.x, r.y + 0.1, r.z, 0, 1, 0, 1.3, '#8ff5dc');
+            fx.ring(r.x, r.y + 0.1, r.z, 0, 1, 0, 1.3, '#5ff0ff');
             break;
           case 'dash':
             fx.ring(r.x, r.y + 0.9, r.z, r.vx || Math.sin(r.yaw), 0, r.vz || Math.cos(r.yaw), 1.7, '#5ff0ff');
@@ -357,7 +357,7 @@ class Sandbox {
             chase.kick(0.9);
             break;
           case 'walljump':
-            fx.ring(r.x - r.wallX * 0.3, r.y + 0.7, r.z - r.wallZ * 0.3, r.wallX, 0, r.wallZ, 1.5, '#cbc4ff');
+            fx.ring(r.x - r.wallX * 0.3, r.y + 0.7, r.z - r.wallZ * 0.3, r.wallX, 0, r.wallZ, 1.5, '#a479ff');
             fx.dust(r.x, r.y + 0.6, r.z, 8, 3);
             chase.jolt(0.22);
             break;
@@ -409,12 +409,12 @@ class Sandbox {
         break;
       case 'respawn':
         this.settle();
-        fx.ring(r.x, r.y + 0.1, r.z, 0, 1, 0, 2, '#8ff5dc');
+        fx.ring(r.x, r.y + 0.1, r.z, 0, 1, 0, 2, '#5ff0ff');
         break;
       case 'gate': {
         const last = e.index === this.level.gates.length - 1;
         const g = this.level.gates[e.index];
-        fx.ring(g.x, g.y + 0.1, g.z, 0, 1, 0, last ? 6 : 3, last ? '#ffe08a' : '#8ff5dc', 0.6);
+        fx.ring(g.x, g.y + 0.1, g.z, 0, 1, 0, last ? 6 : 3, last ? '#ffe08a' : '#5ff0ff', 0.6);
         if (loud) sound.gate(last);
         if (last && this.clockOn) this.finish();
         else if (loud) this.showHint(e.index);

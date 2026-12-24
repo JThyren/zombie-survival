@@ -6,7 +6,7 @@ import { $, el } from '../ui/dom';
 import { MOVE_INFO, MOVES } from './moves';
 import type { SandboxSave } from './store';
 
-const SECTIONS = ['Hurdles', 'Gaps', 'Flip gap', 'Wall run', 'Two walls', 'Climb', 'Ramp', 'Chimney', 'Lanterns', 'Long drop', 'Pillars', 'Last stretch'];
+const SECTIONS = ['Hurdles', 'Gaps', 'Flip gap', 'Wall run', 'Two walls', 'Climb', 'Ramp', 'Chimney', 'Drones', 'Long drop', 'Pillars', 'Last stretch'];
 
 const SLIDERS: { key: keyof Feel; name: string; unit: string; min: number; max: number; step: number }[] = [
   { key: 'speed', name: 'Running speed', unit: 'm/s', min: 5, max: 15, step: 0.5 },
