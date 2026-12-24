@@ -1,0 +1,19 @@
+{
+  "name": "emberglyph",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "balance": "vitest run --config vitest.balance.ts"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

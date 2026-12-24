@@ -1,0 +1,465 @@
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('./assets/fonts/grenze-gotisch-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Grenze';
+  src: url('./assets/fonts/grenze-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Grenze';
+  src: url('./assets/fonts/grenze-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+}
+
+:root {
+  color-scheme: dark;
+  --void: #03090c;
+  --stone: #0d2125;
+  --edge: #2b6e67;
+  --mint: #9dffe4;
+  --bone: #f3ffe9;
+  --dim: #a9cbc2;
+  --gold: #ffd98a;
+  --hostile: #ff6f97;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--void);
+  color: var(--bone);
+  font: 400 17px/1.35 'Grenze', Georgia, serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#stage,
+#touch,
+#bind-pad {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#touch,
+#bind-pad,
+#practice-pad {
+  touch-action: none;
+}
+
+h1,
+h2,
+p,
+dl,
+ul {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2 {
+  font: 700 clamp(30px, 5vw, 44px) / 1 'Grenze Gotisch', 'Grenze', serif;
+  text-wrap: balance;
+}
+ul {
+  list-style: none;
+}
+
+button {
+  min-height: 46px;
+  padding: 8px 20px 10px;
+  border: 1.5px solid var(--edge);
+  border-radius: 5px;
+  background: rgba(8, 26, 30, 0.88);
+  color: var(--bone);
+  font: 600 18px/1.2 'Grenze', Georgia, serif;
+  cursor: pointer;
+}
+button:active {
+  transform: translateY(1px);
+}
+button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+button.main,
+button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #1d1503;
+}
+button:disabled {
+  border-color: #1a3b3c;
+  color: #7fa39c;
+  cursor: default;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  text-align: center;
+}
+.veil {
+  overflow-y: auto;
+  justify-content: safe center;
+  background: rgba(3, 9, 12, 0.8);
+}
+
+/* Title */
+#title {
+  justify-content: space-between;
+  padding-block: clamp(10px, 5vh, 64px) clamp(12px, 5vh, 48px);
+  pointer-events: none;
+}
+#title h1 {
+  font-size: clamp(64px, min(17vw, 25vh), 150px);
+  line-height: 0.95;
+  text-shadow: 0 0 26px rgba(125, 255, 207, 0.55), 0 0 4px rgba(125, 255, 207, 0.8);
+}
+#title nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  pointer-events: auto;
+}
+#record {
+  color: var(--dim);
+}
+#record:empty {
+  display: none;
+}
+@media (max-width: 560px) {
+  #title nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: 400px;
+  }
+  #title nav button {
+    padding-inline: 6px;
+  }
+  #title nav .main {
+    grid-column: 1 / -1;
+    min-height: 56px;
+    font-size: 22px;
+  }
+}
+
+/* In play */
+#pause {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+#pause i {
+  width: 4px;
+  height: 16px;
+  background: var(--bone);
+}
+#hint {
+  position: fixed;
+  inset: auto 0 max(14px, 4vh);
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  padding: 6px 18px 8px;
+  border: 1.5px solid var(--edge);
+  border-radius: 5px;
+  background: rgba(3, 12, 15, 0.8);
+  font-size: 20px;
+  font-weight: 600;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+/* Drawing a rune: opens over the Runes page as well as during a run */
+#bind {
+  z-index: 1;
+  justify-content: space-between;
+  background: rgba(3, 9, 12, 0.86);
+}
+#bind header,
+#bind footer {
+  position: relative;
+  pointer-events: none;
+}
+#bind button {
+  pointer-events: auto;
+}
+#bind-blurb {
+  margin-top: 6px;
+  color: var(--dim);
+}
+#bind-status {
+  min-height: 1.4em;
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Choosing a power */
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+}
+#cards button {
+  --tint: var(--mint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 12px 16px;
+  border-color: var(--tint);
+  background: linear-gradient(#10302f, #07161a);
+}
+#cards canvas {
+  margin-bottom: 2px;
+}
+#cards strong {
+  font: 700 26px/1 'Grenze Gotisch', 'Grenze', serif;
+}
+#cards em {
+  color: var(--tint);
+  font-size: 15px;
+  font-style: normal;
+}
+#cards span {
+  color: var(--dim);
+  font-size: 16px;
+  font-weight: 400;
+}
+@media (max-width: 560px) {
+  #cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cards button {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 12px;
+    justify-items: start;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  #cards canvas {
+    grid-row: 1 / 4;
+    align-self: center;
+  }
+}
+
+#paused-runes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+}
+#paused-runes div {
+  display: grid;
+  justify-items: center;
+  font-size: 16px;
+}
+
+/* End of a run */
+#result-text {
+  max-width: 44ch;
+  color: var(--dim);
+}
+#result-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 34px;
+}
+#result-stats dt {
+  color: var(--dim);
+  font-size: 16px;
+}
+#result-stats dd {
+  margin: 0;
+  font: 700 36px/1 'Grenze Gotisch', 'Grenze', serif;
+}
+#result-stats .embers dd {
+  color: var(--gold);
+}
+
+/* Full pages */
+.page {
+  justify-content: flex-start;
+  align-items: stretch;
+  background: rgba(3, 11, 14, 0.94);
+  text-align: left;
+}
+.page > header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.page > header button {
+  margin-left: auto;
+}
+#purse {
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 600;
+}
+.split {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 0;
+  margin-inline: auto;
+}
+#practice {
+  position: relative;
+  min-height: 170px;
+  border: 1.5px solid var(--edge);
+  border-radius: 5px;
+  background: var(--void);
+}
+#practice-pad {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#practice-text {
+  position: absolute;
+  inset: auto 12px 12px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+#rune-list,
+#boon-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#rune-list li {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px 8px 0;
+  border-bottom: 1px solid #17373a;
+}
+li strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+li span {
+  color: var(--dim);
+  font-size: 16px;
+}
+#boon-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-content: start;
+  gap: 10px;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+#boon-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 14px 12px;
+  border: 1.5px solid #17373a;
+  border-radius: 5px;
+  background: var(--stone);
+}
+.pips {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+.pips i {
+  width: 16px;
+  height: 5px;
+  background: #24494b;
+}
+.pips i.on {
+  background: var(--gold);
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  overflow-y: auto;
+}
+fieldset {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--dim);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .split {
+    grid-template-rows: minmax(180px, 34%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 430px) {
+  .screen {
+    gap: 10px;
+    padding-block: 12px;
+  }
+}

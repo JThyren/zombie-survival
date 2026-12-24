@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Emberglyph</title>
+    <meta
+      name="claude:search"
+      content="Emberglyph is a neon fantasy action game for phones, played from above. One thumb steers a hooded mage with a joystick; the other draws light runes you design yourself to dash, jump and cast spells. Survive waves of monsters, choose powers as you level up, beat the Hollow King, and buy permanent upgrades. A survivors-like roguelite with gesture controls."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#03090c" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="touch" aria-label="Game area. Steer on one side, draw runes on the other."></div>
+
+    <div id="hint" role="status" hidden>
+      <canvas id="hint-rune"></canvas>
+      <p id="hint-text"></p>
+    </div>
+    <button id="pause" type="button" aria-label="Pause" hidden><i></i><i></i></button>
+
+    <section id="title" class="screen">
+      <h1>Emberglyph</h1>
+      <nav>
+        <button class="main" type="button" data-go="play">Play</button>
+        <button type="button" data-go="runes">Runes</button>
+        <button type="button" data-go="sanctum">Sanctum</button>
+        <button type="button" data-go="settings">Settings</button>
+      </nav>
+      <p id="record"></p>
+    </section>
+
+    <section id="bind" class="screen" hidden>
+      <canvas id="bind-pad"></canvas>
+      <header>
+        <h2 id="bind-title"></h2>
+        <p id="bind-blurb"></p>
+      </header>
+      <footer>
+        <p id="bind-status" role="status"></p>
+        <div class="row">
+          <button id="bind-suggest" type="button">Use the shape shown</button>
+          <button id="bind-cancel" type="button">Keep my old one</button>
+        </div>
+      </footer>
+    </section>
+
+    <section id="choice" class="screen veil" hidden>
+      <h2 id="choice-title"></h2>
+      <div id="cards"></div>
+    </section>
+
+    <section id="paused" class="screen veil" hidden>
+      <h2>Paused</h2>
+      <div id="paused-runes"></div>
+      <div class="row">
+        <button class="main" type="button" data-go="resume">Keep going</button>
+        <button type="button" data-go="quit">End this run</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen veil" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <dl id="result-stats"></dl>
+      <div class="row">
+        <button class="main" type="button" data-go="play">Go again</button>
+        <button type="button" data-go="sanctum">Spend embers</button>
+        <button type="button" data-go="title">Title</button>
+      </div>
+    </section>
+
+    <section id="runes" class="screen page" hidden>
+      <header>
+        <h2>Your runes</h2>
+        <button type="button" data-go="title">Back</button>
+      </header>
+      <div class="split">
+        <div id="practice">
+          <canvas id="practice-pad"></canvas>
+          <p id="practice-text" role="status">Practise here. Draw any of your runes.</p>
+        </div>
+        <ul id="rune-list"></ul>
+      </div>
+    </section>
+
+    <section id="sanctum" class="screen page" hidden>
+      <header>
+        <h2>Sanctum</h2>
+        <p id="purse"></p>
+        <button type="button" data-go="title">Back</button>
+      </header>
+      <ul id="boon-list"></ul>
+    </section>
+
+    <section id="settings" class="screen page" hidden>
+      <header>
+        <h2>Settings</h2>
+        <button type="button" data-go="title">Back</button>
+      </header>
+      <div class="options">
+        <fieldset id="opt-stick">
+          <legend>Joystick thumb</legend>
+          <button type="button" data-value="left">Left</button>
+          <button type="button" data-value="right">Right</button>
+        </fieldset>
+        <fieldset id="opt-sound">
+          <legend>Sound</legend>
+          <button type="button" data-value="on">On</button>
+          <button type="button" data-value="off">Off</button>
+        </fieldset>
+        <fieldset id="opt-buzz">
+          <legend>Vibration, on phones that allow it</legend>
+          <button type="button" data-value="on">On</button>
+          <button type="button" data-value="off">Off</button>
+        </fieldset>
+        <fieldset id="opt-reset">
+          <legend>Runes, embers and upgrades</legend>
+          <button type="button">Erase everything</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
