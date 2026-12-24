@@ -155,7 +155,7 @@ vec2 ripples(vec2 p) {
     float r = length(d);
     float age = fract(beat);
     float ring = r - age * 0.55;
-    float wave = sin(ring * 40.0) * exp(-ring * ring * 190.0) * (1.0 - age) * (1.0 - age) * smoothstep(0.5, 0.32, max(abs(d.x), abs(d.y)));
+    float wave = sin(ring * 40.0) * exp(-ring * ring * 190.0) * (1.0 - age) * (1.0 - age) * (1.0 - smoothstep(0.32, 0.5, max(abs(d.x), abs(d.y))));
     slope += d / max(r, 0.001) * wave;
   }
   return slope;

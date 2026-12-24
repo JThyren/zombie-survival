@@ -121,7 +121,7 @@ export class Rain {
             // A little crown: thin walls that lean outwards and fall apart.
             float wall = abs(abs(vOn.x) - 0.35 - 0.5 * vOn.y);
             float drops = step(0.35, vnoise(vOn * 7.0 + vAt.xz));
-            float a = smoothstep(0.24, 0.0, wall) * (1.0 - vOn.y) * drops * (1.0 - vAge) * 0.55;
+            float a = (1.0 - smoothstep(0.0, 0.24, wall)) * (1.0 - vOn.y) * drops * (1.0 - vAge) * 0.55;
             vec3 lit = vec3(0.24, 0.27, 0.32);
             for (int i = 0; i < 6; i++) {
               vec3 to = neonAt[i].xyz - vAt;

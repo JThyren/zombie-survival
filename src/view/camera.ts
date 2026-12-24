@@ -15,7 +15,7 @@ const VIEWS: Record<View, { back: number; up: number; look: number; turns: boole
 
 /** Follows by itself: both thumbs are busy, so nobody has to steer it. */
 export class ChaseCamera {
-  readonly camera = new PerspectiveCamera(58, 1, 0.1, 420);
+  readonly camera = new PerspectiveCamera(58, 1, 0.1, 1500);
   /** The direction the camera looks along, as a heading. */
   yaw = Math.PI;
   view: View = 'chase';
@@ -67,7 +67,8 @@ export class ChaseCamera {
       const rate = runner.mode === 'wallrun' ? 3 : runner.mode === 'climb' || runner.mode === 'air' ? 1.2 : 2.3;
       this.yaw += off * (1 - Math.exp(-rate * Math.min(1, speed / 6) * dt));
     } else {
-      this.yaw = Math.PI;
+      // The first jump is towards +z, so that is up on the screen.
+      this.yaw = 0;
     }
 
     // Height follows the ground, not every hop, unless we climb or fall a long way.

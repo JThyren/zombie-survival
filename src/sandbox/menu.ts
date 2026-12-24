@@ -6,8 +6,6 @@ import { $, el } from '../ui/dom';
 import { MOVE_INFO, MOVES } from './moves';
 import type { SandboxSave } from './store';
 
-const SECTIONS = ['Hurdles', 'Gaps', 'Flip gap', 'Wall run', 'Two walls', 'Climb', 'Ramp', 'Chimney', 'Drones', 'Long drop', 'Pillars', 'Last stretch'];
-
 const SLIDERS: { key: keyof Feel; name: string; unit: string; min: number; max: number; step: number }[] = [
   { key: 'speed', name: 'Running speed', unit: 'm/s', min: 5, max: 15, step: 0.5 },
   { key: 'grip', name: 'Grip', unit: '', min: 15, max: 120, step: 1 },
@@ -45,6 +43,7 @@ export class Menu {
     private readonly book: Runebook<Command>,
     private readonly caster: Caster<Command>,
     private readonly act: Actions,
+    sections: string[],
   ) {
     $('menu').addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('button')) act.tap();
@@ -54,15 +53,12 @@ export class Menu {
     $('watch').onclick = () => act.watch();
 
     $('sections').append(
-      ...SECTIONS.map((name, i) => {
+      ...sections.map((name, i) => {
         const b = el('button', { type: 'button', textContent: name });
         b.onclick = () => act.restart(i);
         return b;
       }),
     );
-    const yard = el('button', { type: 'button', textContent: 'Free yard' });
-    yard.onclick = () => act.restart(-1);
-    $('sections').append(yard);
 
     this.choice('opt-view', () => save.view, (v) => (save.view = v as SandboxSave['view']));
     this.choice('opt-stick', () => save.stick, (v) => (save.stick = v as SandboxSave['stick']));

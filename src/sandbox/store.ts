@@ -11,7 +11,8 @@ export interface SandboxSave {
   distance: number;
   stick: 'left' | 'right';
   sound: boolean;
-  best: number;
+  /** Fastest run over the two roofs. */
+  bestRoofs: number;
 }
 
 const KEY = 'rune-game.sandbox';
@@ -31,7 +32,7 @@ export function load(): SandboxSave {
     distance: 1,
     stick: 'left',
     sound: true,
-    best: 0,
+    bestRoofs: 0,
   };
   try {
     const data = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<SandboxSave> | null;

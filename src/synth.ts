@@ -34,6 +34,30 @@ export class Synth {
     return true;
   }
 
+  /** An endless rush of noise; returns its volume knob. */
+  protected bed(low: number, high: number): GainNode {
+    const c = this.ctx!;
+    const g = c.createGain();
+    g.gain.value = 0;
+    // Two copies at different speeds, so the loop is not heard.
+    for (const rate of [0.83, 1.13]) {
+      const s = c.createBufferSource();
+      s.buffer = this.noise;
+      s.loop = true;
+      s.playbackRate.value = rate;
+      const below = c.createBiquadFilter();
+      below.type = 'lowpass';
+      below.frequency.value = high;
+      const above = c.createBiquadFilter();
+      above.type = 'highpass';
+      above.frequency.value = low;
+      s.connect(below).connect(above).connect(g);
+      s.start();
+    }
+    g.connect(this.out);
+    return g;
+  }
+
   protected tone(type: OscillatorType, from: number, to: number, length: number, volume: number, delay = 0): void {
     const c = this.ctx!;
     const t = c.currentTime + delay;

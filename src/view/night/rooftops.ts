@@ -13,7 +13,7 @@ import {
   type WebGLRenderer,
 } from 'three';
 import { rng } from '../../game/rng';
-import type { Level } from '../../motion/level';
+import { FIRST as A, HUT, SECOND as B, TANK, THINGS, type Roof, type Thing } from '../../motion/rooftops';
 import { air } from './air';
 import { Kit, type Surface } from './kit';
 import { NOT_MIRRORED } from './lens';
@@ -21,28 +21,7 @@ import { Rain } from './rain';
 import { buildScreen, buildSign, buildSky, buildSteam, buildStreets, buildTowers, buildTraffic, type Tower } from './skyline';
 import { floorUniforms, makeSurfaces } from './surfaces';
 
-/**
- * Two rooftops with an alley between them, on a rainy night. This is the
- * look the whole course is to be rebuilt in.
- */
-
-const A = { x0: -9, x1: 9, z0: -24, z1: 0 };
-const B = { x0: -10, x1: 11, z0: 5.6, z1: 34 };
-
-export function twoRoofs(): Level {
-  const block = (r: typeof A, bottom = -75) => ({ kind: 'floor' as const, x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2, hx: (r.x1 - r.x0) / 2, hz: (r.z1 - r.z0) / 2, yaw: 0, top: 0, rise: 0, bottom });
-  return {
-    blocks: [
-      block(A),
-      block(B),
-      { kind: 'hurdle', x: 0.6, z: 17.5, hx: 1.5, hz: 0.55, yaw: 0, top: 0.95, rise: 0, bottom: 0 },
-    ],
-    lanterns: [],
-    motes: [],
-    gates: [{ x: 0, y: 0, z: -20, yaw: 0, hint: '' }],
-    floor: -30,
-  };
-}
+/** The two roofs of motion/rooftops.ts and the city around them, on a rainy night. */
 
 const WARM = '#ffb469';
 
@@ -63,8 +42,8 @@ export class Rooftops {
 
     this.edge(A, '#8a8d90');
     this.edge(B, '#9b8f86');
-    this.near();
-    this.far();
+    for (const t of THINGS) this.build(t);
+    this.wires();
 
     const surfaces = makeSurfaces();
     this.shade();
@@ -100,7 +79,7 @@ export class Rooftops {
   // --- City -----------------------------------------------------------------------------
 
   private towers(): Tower[] {
-    const mid = (r: typeof A) => ({ x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2, w: r.x1 - r.x0 - 0.3, d: r.z1 - r.z0 - 0.3 });
+    const mid = (r: Roof) => ({ x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2, w: r.x1 - r.x0 - 0.3, d: r.z1 - r.z0 - 0.3 });
     const list: Tower[] = [
       { ...mid(A), top: -0.75, style: 1, seed: 3, lit: 0.3, bare: true },
       { ...mid(B), top: -0.75, style: 1, seed: 11, lit: 0.42, bare: true },
@@ -178,7 +157,7 @@ export class Rooftops {
     flood.position.set(6.6, 5.6, -21);
     flood.target.position.set(-1, 0.6, 6);
     flood.castShadow = true;
-    flood.shadow.mapSize.set(2048, 2048);
+    flood.shadow.mapSize.set(1536, 1536);
     flood.shadow.camera.near = 2;
     flood.shadow.camera.far = 60;
     flood.shadow.bias = -0.0004;
@@ -190,7 +169,7 @@ export class Rooftops {
   // --- Roofs ----------------------------------------------------------------------------
 
   /** The top of a building: felt, a parapet with a metal cap along the sides, a low lip where you jump. */
-  private edge(r: typeof A, tint: string): void {
+  private edge(r: Roof, tint: string): void {
     const { kit } = this;
     const w = r.x1 - r.x0;
     const d = r.z1 - r.z0;
@@ -285,7 +264,7 @@ export class Rooftops {
   private stairs(x: number, z: number): void {
     const { kit } = this;
     kit.at(x, 0, z, 0, () => {
-      const [w, h, d] = [4.4, 3.05, 5];
+      const { w, h, d } = HUT;
       kit.stand(0, 0, w, d);
       kit.box('brick', 0, 0, 0, w, h, d, { bevel: 0.01, ground: 0.45 });
       kit.box('concrete', 0, 0, 0, w + 0.08, 0.22, d + 0.08, { ground: 0.4 });
@@ -330,9 +309,9 @@ export class Rooftops {
   /** A wooden-hooped tank would be New York; this one is steel, on a braced frame. */
   private tank(x: number, z: number): void {
     const { kit } = this;
-    kit.at(x, 0, z, 0.2, () => {
+    kit.at(x, 0, z, TANK.turn, () => {
       const s = 1.25;
-      const y = 2.5;
+      const y = TANK.legs;
       kit.stand(0, 0, 3.2, 3.2);
       const iron = '#4c5156';
       for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
@@ -345,9 +324,9 @@ export class Rooftops {
         kit.pipe('metal', [[a, y - 0.12, b], [c, y - 0.12, d]], 0.06, { tint: iron }, 6);
       }
       kit.box('metal', 0, y - 0.05, 0, 3, 0.07, 3, { tint: '#41464a', open: false });
-      const r = 1.42;
-      kit.turned('corrugated', 0, y + 0.02, 0, [[r, 0], [r, 2.35]], { tint: '#8f8880', ground: 0.55 }, 36);
-      kit.turned('metal', 0, y + 2.3, 0, [[r, 0], [r + 0.12, 0.02], [r + 0.12, 0.07], [0.22, 0.62], [0.2, 0.74], [0, 0.78]], { tint: '#6c7175' }, 36);
+      const { r, h: tall } = TANK;
+      kit.turned('corrugated', 0, y + 0.02, 0, [[r, 0], [r, tall]], { tint: '#8f8880', ground: 0.55 }, 36);
+      kit.turned('metal', 0, y + 2.3, 0, [[r, 0], [r + 0.12, 0.02], [r + 0.12, 0.07], [0.3, 0.26], [0.26, 0.38], [0, 0.4]], { tint: '#6c7175' }, 36);
       for (const h of [0.35, 1.15, 1.95]) kit.turned('metal', 0, y + h, 0, [[r + 0.005, 0], [r + 0.03, 0.01], [r + 0.03, 0.06], [r + 0.005, 0.07]], { tint: '#53585d' }, 36);
       kit.pipe('metal', [[0.5, y, -0.4], [0.5, 1.2, -0.4], [2.1, 1.2, -0.4], [2.1, -0.1, -0.4]], 0.07, { tint: '#7c5b45' });
     });
@@ -383,56 +362,56 @@ export class Rooftops {
     });
   }
 
-  /** What stands on the first roof, around the camera. */
-  private near(): void {
+  private build(t: Thing): void {
+    switch (t.is) {
+      case 'cooler':
+        return this.cooler(t.x, t.z, t.w, t.h, t.d, t.turn, t.fans, t.tint);
+      case 'vent':
+        return this.vent(t.x, t.z, t.h, t.r);
+      case 'pipes':
+        return this.pipes(t.x, t.z0, t.z1, t.radii, t.tints);
+      case 'skylight':
+        return this.skylight(t.x, t.z, t.w, t.d);
+      case 'hut':
+        return this.stairs(t.x, t.z);
+      case 'tank':
+        return this.tank(t.x, t.z);
+      case 'frame':
+        return this.frame(t.x, t.z, t.w, t.y0, t.y1);
+      case 'duct':
+        return this.duct(t.x, t.z, t.w);
+      case 'mast':
+        return this.mast(t.x, t.z);
+    }
+  }
+
+  private mast(x: number, z: number): void {
     const { kit } = this;
-    this.cooler(-6.2, -8.6, 2.6, 1.55, 1.7, 0.02, 2);
-    this.cooler(-6.3, -13.4, 2.2, 1.4, 1.6, 0, 1, '#9a9f98');
-    this.vent(5.6, -5.4, 0.85, 0.14);
-    this.vent(6.5, -4.7, 0.6, 0.1);
-    this.vent(-3.6, -4.2, 0.55, 0.11);
-    this.pipes(7.3, -20, -1.1, [0.1, 0.06, 0.13], ['#6e3b2c', '#9aa1a7', '#8d9091']);
-    this.skylight(4.4, -12, 2.2, 3.8);
-    // The mast of the work light.
-    kit.box('concrete', 6.6, 0, -21.3, 0.7, 0.2, 0.7, { ground: 0.4 });
-    kit.pipe('metal', [[6.6, 0.1, -21.3], [6.6, 5.7, -21.3]], 0.05, { tint: '#5b6167' }, 8);
-    kit.box('metal', 6.6, 5.4, -21.15, 0.6, 0.42, 0.2, { tint: '#3a3f44' });
-    kit.box('glow', 6.6, 5.45, -21.04, 0.5, 0.32, 0.02, { tint: '#ffe2bd', bevel: 0 });
-    // Cables across the alley.
-    for (const [x, sag] of [[-7.4, 0.7], [-7.0, 0.9], [7.9, 0.8]]) {
+    kit.box('concrete', x, 0, z, 0.7, 0.2, 0.7, { ground: 0.4 });
+    kit.pipe('metal', [[x, 0.1, z], [x, 5.7, z]], 0.05, { tint: '#5b6167' }, 8);
+    kit.box('metal', x, 5.4, z + 0.15, 0.6, 0.42, 0.2, { tint: '#3a3f44' });
+    kit.box('glow', x, 5.45, z + 0.26, 0.5, 0.32, 0.02, { tint: '#ffe2bd', bevel: 0 });
+  }
+
+  /** A square air duct on concrete blocks. */
+  private duct(x: number, z: number, w: number): void {
+    const { kit } = this;
+    const y = 0.32;
+    kit.box('metal', x, y, z, w, 0.62, 0.62, { tint: '#aab0b5', bevel: 0.012, ground: 0.5, open: false });
+    for (let k = x - w / 2 + 0.2; k < x + w / 2; k += 1.25) kit.box('metal', k, y - 0.03, z, 0.05, 0.68, 0.68, { tint: '#8b9196', bevel: 0.006 });
+    kit.stand(x, z, w, 0.8);
+    for (const k of [-0.38, 0.05, 0.42]) kit.box('concrete', x + k * w, 0, z, 0.3, y, 0.7, { ground: 0.4 });
+  }
+
+  /** Cables across the alley, between poles against the side walls. */
+  private wires(): void {
+    const { kit } = this;
+    for (const [x, sag] of [[-8.75, 0.7], [-8.4, 0.9], [7.9, 0.8]]) {
       const path: [number, number, number][] = [];
       for (let i = 0; i <= 12; i++) path.push([x + i * 0.06, 2.4 - sag * 4 * (i / 12) * (1 - i / 12) + i * 0.05, -2 + i * 0.95]);
       kit.pipe('paint', path, 0.013, { tint: '#0c0d0f' }, 5);
     }
-    kit.pipe('metal', [[-7.2, 0, -2], [-7.2, 2.6, -2]], 0.045, { tint: '#5b6167' }, 8);
-    kit.pipe('metal', [[8.0, 0.4, -2], [8.0, 2.6, -2]], 0.04, { tint: '#5b6167' }, 8);
-  }
-
-  /** What stands on the second roof, ahead. */
-  private far(): void {
-    const { kit } = this;
-    this.cooler(0.6, 17.5, 3, 0.95, 1.1, 0, 2, '#b3b5ad');
-    this.cooler(-6.3, 12.2, 3, 1.75, 2, 0, 2);
-    this.cooler(-6.2, 16.6, 2.6, 1.6, 1.9, 0, 1, '#979d9b');
-    this.tank(-6, 24.5);
-    this.stairs(6.9, 20.6);
-    this.vent(3.2, 10.6, 0.7, 0.13);
-    this.vent(-2.9, 21.4, 0.95, 0.16);
-    this.vent(8.6, 11.2, 0.6, 0.12);
-    this.pipes(-9.3, 7, 30, [0.09, 0.12], ['#5e6a5c', '#8f969b']);
-    this.pipes(9.6, 7, 16.4, [0.07, 0.07], ['#8d9091', '#6e3b2c']);
-    this.frame(-2.2, 33.3, 15, 5.2, 9.1);
-    this.skylight(4.6, 13.6, 1.8, 3);
-    // A square duct from the coolers to the hut.
-    kit.at(0, 0, 0, 0, () => {
-      const y = 0.32;
-      kit.box('metal', -1.1, y, 26.6, 6.6, 0.62, 0.62, { tint: '#aab0b5', bevel: 0.012, ground: 0.5, open: false });
-      for (let x = -4.2; x < 2.2; x += 1.25) kit.box('metal', x, y - 0.03, 26.6, 0.05, 0.68, 0.68, { tint: '#8b9196', bevel: 0.006 });
-      kit.stand(-1.1, 26.6, 6.6, 0.8);
-      for (const x of [-3.6, -0.8, 1.7]) kit.box('concrete', x, 0, 26.6, 0.3, y, 0.7, { ground: 0.4 });
-    });
-    kit.pipe('metal', [[8.4, 0.4, 9.4], [8.4, 2.9, 9.4]], 0.04, { tint: '#5b6167' }, 8);
-    kit.pipe('metal', [[-6.6, 0.4, 9.4], [-6.6, 3.1, 9.4]], 0.045, { tint: '#5b6167' }, 8);
+    for (const [x, z, h] of [[-8.58, -2, 2.6], [8.0, -2, 2.6], [8.55, 9.4, 2.9], [-7.9, 9.4, 3.1]]) kit.pipe('metal', [[x, 0, z], [x, h, z]], 0.043, { tint: '#5b6167' }, 8);
   }
 
   /** Soft darkness where things meet the roof, as a picture seen from above. */
@@ -448,11 +427,14 @@ export class Rooftops {
     const sx = canvas.width / w;
     const sz = size / d;
     for (const [grow, blur, alpha] of [[0.35, 9, 0.35], [0.08, 4, 0.6]]) {
-      c.filter = `blur(${blur}px)`;
-      c.fillStyle = `rgba(0,0,0,${alpha})`;
+      // Only the shadow lands on the picture: Safari has no blur filter for canvases.
+      c.shadowBlur = blur * 2;
+      c.shadowColor = `rgba(0,0,0,${alpha})`;
+      c.shadowOffsetX = 4000;
+      c.fillStyle = '#000';
       for (const f of this.kit.footprints) {
         c.save();
-        c.translate((f.x - x0) * sx, (f.z - z0) * sz);
+        c.translate((f.x - x0) * sx - 4000, (f.z - z0) * sz);
         c.scale(sx, sz);
         c.rotate(-f.turn);
         c.fillRect(-f.w / 2 - grow, -f.d / 2 - grow, f.w + grow * 2, f.d + grow * 2);
@@ -465,7 +447,17 @@ export class Rooftops {
     floorUniforms.shadeAt.value.set(x0, z0, w, d);
   }
 
-  update(time: number): void {
+  private readonly eye = new Vector3();
+
+  /** Seconds since the rain began, and how the camera moved since the last frame. */
+  update(time: number, dt = 0, camera?: Vector3): void {
     air.time.value = time;
+    if (!camera) return;
+    if (dt > 0) {
+      const going = camera.clone().sub(this.eye).divideScalar(dt);
+      // A jump back to a checkpoint is not wind.
+      if (going.length() < 60) this.rain.drift.value.lerp(going.multiplyScalar(0.8), 1 - Math.exp(-9 * dt));
+    }
+    this.eye.copy(camera);
   }
 }

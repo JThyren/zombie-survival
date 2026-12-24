@@ -978,7 +978,7 @@ export class Runner {
         const hit: Hit = { x: near.nx, z: near.nz, block: b, vx: this.vx, vz: this.vz };
         const rel = top - this.y;
         const drive = -(this.vx * near.nx + this.vz * near.nz);
-        if (this.mode === 'ground' && drive > 4.5 && rel < 1.3 && !blocked(this.level, this.x - near.nx * 0.8, this.z - near.nz * 0.8, top + 0.1, top + 1.1, 0.1)) {
+        if (this.mode === 'ground' && drive > 4.5 && rel < 1.3 && this.landsBeyond() && !blocked(this.level, this.x - near.nx * 0.8, this.z - near.nz * 0.8, top + 0.1, top + 1.1, 0.1)) {
           this.startVault(hit, top);
           return hit;
         }
@@ -1000,6 +1000,12 @@ export class Runner {
       }
     }
     return result;
+  }
+
+  /** Never vault off a building by accident; going over the edge takes a jump. */
+  private landsBeyond(): boolean {
+    const reach = 3 / (this.speed || 1);
+    return groundBelow(this.level, this.x + this.vx * reach, this.z + this.vz * reach, this.y + 1.5).y > this.y - 6;
   }
 
   // --- Small things --------------------------------------------------------------------

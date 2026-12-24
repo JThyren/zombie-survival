@@ -9,7 +9,9 @@ import {
   Plane,
   PlaneGeometry,
   type Scene,
+  type TextureDataType,
   ShaderMaterial,
+  UnsignedByteType,
   Vector2,
   Vector3,
   Vector4,
@@ -77,9 +79,12 @@ export class Lens {
     }`, { map: { value: null }, bloom: { value: null }, time: { value: 0 }, exposure: { value: 1 }, size: { value: new Vector2() } });
 
   exposure = 1.85;
+  private readonly type: TextureDataType;
 
   constructor(private readonly gl: WebGLRenderer, samples = 4) {
-    const soft = { type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false };
+    const deep = gl.extensions.has('EXT_color_buffer_float') || gl.extensions.has('EXT_color_buffer_half_float');
+    this.type = deep ? HalfFloatType : UnsignedByteType;
+    const soft = { type: this.type, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false };
     this.scene = new WebGLRenderTarget(2, 2, { ...soft, depthBuffer: true, samples });
     this.mirror = new WebGLRenderTarget(2, 2, { ...soft, depthBuffer: true, generateMipmaps: true, minFilter: LinearMipmapLinearFilter });
     for (let i = 0; i < 6; i++) this.levels.push(new WebGLRenderTarget(2, 2, soft));
@@ -147,7 +152,7 @@ export class Lens {
   private readonly spares: WebGLRenderTarget[] = [];
   private spare(i: number): WebGLRenderTarget {
     const like = this.levels[i];
-    const t = (this.spares[i] ??= new WebGLRenderTarget(like.width, like.height, { type: HalfFloatType, depthBuffer: false }));
+    const t = (this.spares[i] ??= new WebGLRenderTarget(like.width, like.height, { type: this.type, depthBuffer: false }));
     if (t.width !== like.width || t.height !== like.height) t.setSize(like.width, like.height);
     return t;
   }

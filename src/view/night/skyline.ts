@@ -161,7 +161,7 @@ const facade = new ShaderMaterial({
       float spots = fbm(vOn * 0.8 + seed * 13.0);
       vec3 skin = style < 0.5 ? vec3(0.085, 0.09, 0.10) : style < 1.5 ? mix(vec3(0.34, 0.33, 0.32), vec3(0.30, 0.25, 0.22), fract(seed * 7.3)) : vec3(0.13, 0.135, 0.15);
       skin *= mix(0.45, 1.15, runs * 0.65 + spots * 0.4);
-      float slab = smoothstep(0.05, 0.0, abs(on.y - 0.03)) + smoothstep(0.04, 0.0, abs(on.y - 0.34)) * 0.5;
+      float slab = (1.0 - smoothstep(0.0, 0.05, abs(on.y - 0.03))) + (1.0 - smoothstep(0.0, 0.04, abs(on.y - 0.34))) * 0.5;
       skin *= 1.0 - 0.45 * min(1.0, slab);
       if (style < 1.5 && style > 0.5) skin *= 1.0 - 0.45 * smoothstep(0.0, 0.5, hole.y - on.y) * step(hole.x, on.x) * step(on.x, hole.z) * runs;
       vec3 outside = skin * light * 3.0;
@@ -470,11 +470,11 @@ export function buildScreen(at: Vector3, turn: number, w: number, h: number): Me
           vec2 u = vUv;
           // A slow sunrise behind drifting cloud, as seen from above the weather.
           vec2 p = (u - vec2(0.5, 0.62)) * vec2(size.x / size.y, 1.0);
-          float sun = smoothstep(0.17, 0.16, length(p));
+          float sun = (1.0 - smoothstep(0.16, 0.17, length(p)));
           float band = fbm(vec2(u.x * 2.4 + time * 0.05, u.y * 9.0));
           vec3 c = mix(vec3(0.95, 0.22, 0.32), vec3(0.05, 0.32, 0.75), smoothstep(0.45, 1.0, u.y + band * 0.12));
           c = mix(c, vec3(1.0, 0.78, 0.42) * 1.7, sun * (1.0 - 0.75 * smoothstep(0.45, 0.6, band) * step(u.y, 0.62)));
-          c = mix(c, vec3(0.10, 0.05, 0.20) + vec3(0.8, 0.3, 0.4) * band * 0.7, smoothstep(0.52, 0.42, u.y + (band - 0.5) * 0.25));
+          c = mix(c, vec3(0.10, 0.05, 0.20) + vec3(0.8, 0.3, 0.4) * band * 0.7, (1.0 - smoothstep(0.42, 0.52, u.y + (band - 0.5) * 0.25)));
           c += texture2D(map, u).r * vec3(1.6);
           // Panels, pixels, and a line of dead ones.
           vec2 tile = abs(fract(u * size.xy / 1.6) - 0.5);
@@ -622,7 +622,7 @@ export function buildSteam(sources: [number, number, number, number][]): Mesh {
         ${AIR}
         void main() {
           float r = length(vOn);
-          float puff = smoothstep(1.0, 0.1, r + (fbm(vOn * 1.7 + vSeed * 9.0 + vAge * 1.5) - 0.5) * 1.1);
+          float puff = (1.0 - smoothstep(0.1, 1.0, r + (fbm(vOn * 1.7 + vSeed * 9.0 + vAge * 1.5) - 0.5) * 1.1));
           vec3 lit = vec3(0.16, 0.18, 0.22);
           for (int i = 0; i < 6; i++) {
             vec3 to = neonAt[i].xyz - vAt;

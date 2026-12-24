@@ -51,7 +51,7 @@ vec3 airColor(float y) {
 }
 /** What the haze fades into very far away, looking up or down by this much. */
 vec3 horizon(float y) {
-  return mix(airColor(6.0) * 1.3, airColor(-74.0), smoothstep(0.0, -0.2, y));
+  return mix(airColor(6.0) * 1.3, airColor(-74.0), (1.0 - smoothstep(-0.2, 0.0, y)));
 }
 vec3 throughAir(vec3 c, vec3 at) {
   vec3 ray = at - cameraPosition;

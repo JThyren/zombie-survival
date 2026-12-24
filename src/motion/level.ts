@@ -20,6 +20,8 @@ export interface Block {
   /** How much higher the top is at the far (+z) end. */
   rise: number;
   bottom: number;
+  /** A frame or lattice: solid to run into, but the camera sees through it. */
+  open?: boolean;
 }
 
 /** A floating light to dash into. It gives the dash and the air jump back. */
@@ -44,6 +46,8 @@ export interface Gate {
   z: number;
   /** Heading to face when starting again from here. */
   yaw: number;
+  /** What the menu calls it. */
+  name?: string;
   /** Shown when the runner reaches it. */
   hint: string;
 }
@@ -117,6 +121,7 @@ export function blocked(level: Level, x: number, z: number, y0: number, y1: numb
 export function sight(level: Level, ax: number, ay: number, az: number, bx: number, by: number, bz: number): number {
   let near = 1;
   for (const b of level.blocks) {
+    if (b.open) continue;
     const p = toLocal(b, ax, az);
     const q = toLocal(b, bx, bz);
     let t0 = 0;

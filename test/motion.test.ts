@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildCourse } from '../src/motion/course';
-import type { Block, Lantern, Level } from '../src/motion/level';
+import { blocked, groundBelow, type Block, type Lantern, type Level } from '../src/motion/level';
 import { Pilot } from '../src/motion/pilot';
+import { ROOFTOP_LEGS, twoRoofs } from '../src/motion/rooftops';
 import { JOINTS, Rig } from '../src/motion/rig';
 import { Runner, STEP, type Command, type MotionEvent, type Trick } from '../src/motion/runner';
 
@@ -141,5 +142,49 @@ describe('the course', () => {
     }
     expect(worst).toBeLessThan(2.2);
     expect(sunk / steps).toBeLessThan(0.02);
+  });
+});
+
+describe('the rooftops', () => {
+  it('can be run across, up and back without falling', () => {
+    const r = new Runner(twoRoofs());
+    const pilot = new Pilot(r, ROOFTOP_LEGS);
+    const seen = new Set<string>();
+    let falls = 0;
+    let t = 0;
+    for (; t < 30 && !pilot.done; t += STEP) {
+      r.step(pilot.steer());
+      for (const e of r.events.splice(0)) {
+        if (e.type === 'trick') seen.add(e.trick);
+        if (e.type === 'fell') falls++;
+      }
+    }
+    expect(pilot.done, `stuck at leg ${pilot.index}, ${r.x.toFixed(1)} ${r.y.toFixed(1)} ${r.z.toFixed(1)}`).toBe(true);
+    expect(falls).toBe(0);
+    expect(r.gate).toBe(r.level.gates.length - 1);
+    for (const trick of ['jump', 'vault', 'mantle', 'flip']) expect(seen).toContain(trick);
+  });
+
+  it('has room to stand at every checkpoint', () => {
+    const level = twoRoofs();
+    for (const g of level.gates) {
+      expect(groundBelow(level, g.x, g.z, g.y + 0.1).y).toBeCloseTo(g.y);
+      expect(blocked(level, g.x, g.z, g.y + 0.1, g.y + 1.8, 0.4)).toBe(false);
+    }
+  });
+
+  it('only leaves the roof with a jump at the low walls', () => {
+    for (const x of [-1, 1]) {
+      for (const z of [-18, -11, -3, 8, 14, 28]) {
+        const r = new Runner(twoRoofs());
+        r.place(0, { x: 0, y: 0, z, yaw: 0 });
+        let fell = false;
+        for (let t = 0; t < 4; t += STEP) {
+          r.step({ x, z: 0, hold: false });
+          fell ||= r.events.splice(0).some((e) => e.type === 'fell');
+        }
+        expect(fell, `over the side at z ${z}, going ${x}`).toBe(false);
+      }
+    }
   });
 });

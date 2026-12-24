@@ -4,6 +4,17 @@ import { note, Synth } from '../synth';
 /** The sound of feet, cloth and air. */
 export class ParkourSound extends Synth {
   private chain = 0;
+  private downpour: GainNode | null = null;
+  private raining = false;
+
+  /** Called every frame; only acts when something changes. */
+  rain(on: boolean): void {
+    if (!this.ctx || (on && this.ctx.state !== 'running')) return;
+    this.downpour ??= this.bed(350, 5200);
+    if (on === this.raining) return;
+    this.raining = on;
+    this.downpour.gain.setTargetAtTime(on ? 0.045 : 0, this.ctx.currentTime, 0.25);
+  }
 
   step(hard: number): void {
     if (!this.ready('step', 0.07)) return;

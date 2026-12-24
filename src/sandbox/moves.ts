@@ -12,13 +12,13 @@ export const MOVE_INFO: Record<Command, RuneInfo> = {
   },
   dash: {
     name: 'Dash',
-    blurb: 'A burst of speed where you steer. Homes in on drones.',
+    blurb: 'A burst of speed where you steer.',
     color: '#5ff0ff',
     suggestions: ['flickRight', 'flickLeft', 'wave'],
   },
   slide: {
     name: 'Slide',
-    blurb: 'Under beams and down ramps. In the air, a dive.',
+    blurb: 'Low and fast; jump out of it to leap far. In the air, a dive.',
     color: '#ffb45e',
     suggestions: ['flickDown', 'vee', 'hook'],
   },

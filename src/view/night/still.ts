@@ -4,7 +4,8 @@ import { Rig } from '../../motion/rig';
 import { Runner, STEP } from '../../motion/runner';
 import { Body } from '../body';
 import { Lens } from './lens';
-import { Rooftops, twoRoofs } from './rooftops';
+import { twoRoofs } from '../../motion/rooftops';
+import { Rooftops } from './rooftops';
 import { surfacesReady } from './surfaces';
 
 /**
