@@ -49,7 +49,7 @@ export class Screens {
 
   constructor(
     private readonly save: Save,
-    private readonly book: Runebook,
+    private readonly book: Runebook<RuneId>,
     private readonly tick: () => void,
     private readonly redraw: (id: RuneId) => Promise<boolean>,
     private readonly settingsChanged: () => void,

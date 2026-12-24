@@ -51,6 +51,10 @@ export class Controls {
     addEventListener('blur', () => this.release());
   }
 
+  held(key: string): boolean {
+    return this.keys.has(key);
+  }
+
   release(): void {
     this.stick = null;
     this.stroke = null;

@@ -26,7 +26,7 @@ type Lesson = 'move' | 'dash' | 'jump';
 
 class Game {
   private readonly save = loadSave();
-  private readonly book = new Runebook(this.save.runes);
+  private readonly book = new Runebook(this.save.runes, RUNES);
   private readonly sound = new Sound();
   private readonly renderer = new Renderer($<HTMLCanvasElement>('stage'));
   private readonly controls = new Controls($('touch'));

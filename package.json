@@ -4,16 +4,21 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host",
+    "dev": "vite --host --open /sandbox.html",
+    "build": "tsc --noEmit && vite build --config vite.sandbox.ts",
+    "build:arena": "tsc --noEmit && vite build",
+    "preview": "vite preview --host --open /sandbox.html",
     "test": "vitest run",
     "balance": "vitest run --config vitest.balance.ts"
   },
   "devDependencies": {
+    "@types/three": "^0.188.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
   }
 }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Emberglyph Parkour Sandbox</title>
+    <meta
+      name="claude:search"
+      content="A 3D parkour playground for phones, the movement prototype for the game Emberglyph. Steer a stick figure with a joystick and draw gestures with the other thumb to jump, dash and slide. Run along walls, vault hurdles, leap crevices, flip, climb and chain dashes between lanterns. Includes a timed course and sliders for tuning how the movement feels."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#0b2530" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/sandbox/sandbox.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="touch" aria-label="Game area. Steer on one side, draw moves on the other."></div>
+
+    <div id="hud" hidden>
+      <button id="open-menu" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+      <p id="clock"><b id="time">0:00.0</b><span><i></i><b id="motes">0</b></span></p>
+      <div id="flow" aria-hidden="true"><i></i></div>
+    </div>
+    <div id="top">
+      <p id="hint" role="status" hidden></p>
+      <button id="again" class="main" type="button" hidden>Run again</button>
+      <p id="watching" hidden><button id="stop-watching" class="main" type="button">Take over</button></p>
+      <p id="trick" aria-hidden="true"></p>
+    </div>
+
+    <section id="intro" class="screen">
+      <h1>Parkour sandbox</h1>
+      <div>
+        <p>Steer with your left thumb. Draw moves with your right.</p>
+        <ul id="intro-moves"></ul>
+        <button id="start" class="main" type="button">Start running</button>
+        <p class="keys">Keyboard: WASD to run, Space to jump, Shift to dash, C to slide</p>
+      </div>
+    </section>
+
+    <section id="menu" hidden>
+      <header>
+        <button id="resume" class="main" type="button">Keep running</button>
+        <button id="restart" type="button">Restart</button>
+        <button id="watch" type="button">Watch a run</button>
+      </header>
+      <h2>Your moves</h2>
+      <ul id="move-list"></ul>
+      <h2>Start from</h2>
+      <div id="sections"></div>
+      <h2>View and controls</h2>
+      <fieldset id="opt-view">
+        <legend>Camera</legend>
+        <button type="button" data-value="chase">Behind</button>
+        <button type="button" data-value="high">From above</button>
+        <button type="button" data-value="side">Side</button>
+      </fieldset>
+      <fieldset id="opt-stick">
+        <legend>Joystick thumb</legend>
+        <button type="button" data-value="left">Left</button>
+        <button type="button" data-value="right">Right</button>
+      </fieldset>
+      <fieldset id="opt-slow">
+        <legend>Slow motion, to study the animation</legend>
+        <button type="button" data-value="off">Off</button>
+        <button type="button" data-value="on">On</button>
+      </fieldset>
+      <fieldset id="opt-sound">
+        <legend>Sound</legend>
+        <button type="button" data-value="on">On</button>
+        <button type="button" data-value="off">Off</button>
+      </fieldset>
+      <h2>How it feels</h2>
+      <div id="presets"></div>
+      <div id="sliders"></div>
+      <button id="copy" type="button">Copy these settings</button>
+      <textarea id="copy-text" rows="3" readonly hidden aria-label="Your settings as text"></textarea>
+    </section>
+
+    <section id="bind" class="screen" hidden>
+      <canvas id="bind-pad"></canvas>
+      <header>
+        <h2 id="bind-title"></h2>
+        <p id="bind-blurb"></p>
+      </header>
+      <footer>
+        <p id="bind-status" role="status"></p>
+        <div class="row">
+          <button id="bind-suggest" type="button">Use the shape shown</button>
+          <button id="bind-cancel" type="button">Keep my old one</button>
+        </div>
+      </footer>
+    </section>
+
+    <section id="broken" class="screen" hidden>
+      <h2>This needs 3D graphics</h2>
+      <p>Your browser couldn't start WebGL. Try another browser, or turn off battery saving, and reload.</p>
+    </section>
+
+    <script type="module" src="/src/sandbox/main.ts"></script>
+  </body>
+</html>

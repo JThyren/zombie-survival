@@ -1,4 +1,3 @@
-import { RUNES, type RuneId } from '../game/runes';
 import { toShape, type Shape } from '../gestures/recognizer';
 import type { Runebook } from '../gestures/runebook';
 import { fitShape, strokeLight, tracePath } from '../render/strokes';
@@ -6,16 +5,16 @@ import { $ } from './dom';
 import { Pad } from './pad';
 
 /** The heart of the game: the player invents the shape that casts a rune. */
-export class BindScreen {
+export class BindScreen<Id extends string> {
   private readonly pad = new Pad($<HTMLCanvasElement>('bind-pad'));
-  private id: RuneId = 'dash';
+  private id!: Id;
   private first: Shape | null = null;
   private suggestion!: Shape;
   private finish: ((bound: boolean) => void) | null = null;
   private done = 0;
 
   constructor(
-    private readonly book: Runebook,
+    private readonly book: Runebook<Id>,
     private readonly onBound: () => void,
     private readonly onMiss: () => void,
   ) {
@@ -30,13 +29,13 @@ export class BindScreen {
   }
 
   /** Ask for a rune's shape. Resolves true once one is chosen. */
-  open(id: RuneId): Promise<boolean> {
+  open(id: Id): Promise<boolean> {
     this.id = id;
     this.first = null;
     this.done = 0;
     this.suggestion = this.book.suggestion(id);
-    $('bind-title').textContent = `Draw your rune for ${RUNES[id].name}`;
-    $('bind-blurb').textContent = RUNES[id].blurb;
+    $('bind-title').textContent = `Draw a shape for ${this.book.info[id].name}`;
+    $('bind-blurb').textContent = this.book.info[id].blurb;
     $('bind-cancel').hidden = !this.book.has(id);
     this.say('Draw any shape you like in one stroke, or trace this one.');
     $('bind').hidden = false;
@@ -64,11 +63,11 @@ export class BindScreen {
     if (clash) {
       this.pad.color = '#ff6f97';
       this.onMiss();
-      this.say(`Too close to your ${RUNES[clash].name} rune. Try another shape.`);
+      this.say(`Too close to your ${this.book.info[clash].name}. Try another shape.`);
       return;
     }
     this.first = shape;
-    this.pad.color = RUNES[this.id].color;
+    this.pad.color = this.book.info[this.id].color;
     this.say(shape.tap ? 'A tap. Tap once more to seal it.' : 'Good. Draw it once more to seal it.');
   }
 
@@ -77,7 +76,7 @@ export class BindScreen {
     this.first = samples[0];
     this.done = performance.now() / 1000;
     this.pad.points = [];
-    this.say(`${RUNES[this.id].name} is yours.`);
+    this.say(`${this.book.info[this.id].name} is yours.`);
     this.onBound();
     setTimeout(() => this.close(true), 750);
   }
@@ -92,7 +91,7 @@ export class BindScreen {
   }
 
   private drawGuide(c: CanvasRenderingContext2D, w: number, h: number, time: number): void {
-    const color = RUNES[this.id].color;
+    const color = this.book.info[this.id].color;
     const size = Math.min(w * 0.6, h * 0.42, 260);
     const shape = this.first ?? this.suggestion;
     const pts = fitShape(shape, size);

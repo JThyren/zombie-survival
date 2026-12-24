@@ -1,0 +1,313 @@
+/* Adds to ../style.css. */
+body {
+  background: #0b2530;
+}
+#overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* One thing at a time */
+.paused #top,
+.drawing :is(#hud, #menu) {
+  visibility: hidden;
+}
+#bind {
+  background: rgba(5, 22, 29, 0.8);
+}
+
+/* Heads-up display */
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  grid-template-columns: 48px auto;
+  gap: 4px 12px;
+  align-items: center;
+  pointer-events: none;
+}
+#open-menu {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  background: rgba(4, 20, 26, 0.6);
+  pointer-events: auto;
+}
+#open-menu i {
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--bone);
+}
+#clock {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px #04141a;
+}
+#clock span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffe08a;
+  font-size: 19px;
+}
+#clock i {
+  width: 9px;
+  height: 9px;
+  background: #ffe08a;
+  transform: rotate(45deg);
+}
+#flow {
+  grid-column: 1 / -1;
+  width: min(190px, 44vw);
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(4, 20, 26, 0.55);
+  overflow: hidden;
+}
+#flow i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8ff5dc, #ffd79a, #ff7a3c);
+  background-size: min(190px, 44vw) 100%;
+  width: calc(var(--flow, 0) * 100%);
+  transition: width 0.18s;
+}
+
+#top {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  width: min(440px, 100vw - 32px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+#top button {
+  pointer-events: auto;
+}
+#hint {
+  position: static;
+  display: block;
+  transform: none;
+  max-width: 100%;
+  padding: 7px 16px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(4, 20, 26, 0.72);
+  font-size: 18px;
+  text-wrap: balance;
+}
+#hint span {
+  white-space: nowrap;
+}
+#hint canvas {
+  margin: -8px -3px -9px 1px;
+}
+#trick {
+  display: grid;
+  opacity: 0;
+  font: 700 38px/1 'Grenze Gotisch', serif;
+  text-shadow: 0 2px 12px #04141a, 0 0 2px #04141a;
+}
+#trick i {
+  font: 600 17px/1.3 'Grenze', serif;
+  color: #ffd79a;
+}
+#trick.pop {
+  animation: pop 1.3s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  12%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* First screen: the demo run stays visible in the middle. */
+#intro {
+  justify-content: space-between;
+  padding-block: clamp(14px, 6vh, 60px) clamp(12px, 4vh, 40px);
+  background: linear-gradient(rgba(5, 22, 29, 0.75), transparent 34%, transparent 42%, rgba(5, 22, 29, 0.86) 74%);
+}
+#intro h1 {
+  font-size: clamp(42px, min(12vw, 17vh), 92px);
+}
+#intro > div {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+#intro > div > p {
+  font-size: 19px;
+  text-wrap: balance;
+}
+#intro .keys {
+  color: var(--dim);
+  font-size: 16px;
+}
+@media (pointer: coarse) {
+  #intro .keys {
+    display: none;
+  }
+}
+#intro-moves {
+  display: flex;
+  gap: 26px;
+}
+#intro-moves li {
+  display: grid;
+  justify-items: center;
+}
+#intro-moves b {
+  margin-top: -4px;
+}
+#start {
+  min-height: 54px;
+  padding-inline: 34px;
+  font-size: 22px;
+}
+@media (max-height: 460px) {
+  #intro-moves canvas {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+
+/* Menu: a sheet beside the game, so changes can be judged against it. */
+#menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 18px 28px;
+  background: #061920;
+  touch-action: pan-y;
+}
+#menu header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  gap: 8px;
+  margin-inline: -18px;
+  padding: 12px 18px;
+  background: #061920;
+}
+#menu header button {
+  flex: 1 1 auto;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+#menu h2 {
+  margin: 22px 0 8px;
+  font-size: 28px;
+}
+#move-list {
+  display: grid;
+  gap: 10px;
+}
+#move-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+#move-list b {
+  font-size: 19px;
+}
+#move-list p {
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 1.25;
+}
+#sections,
+#presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#sections button,
+#presets button {
+  padding-inline: 14px;
+}
+#menu fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+#menu legend {
+  margin-bottom: 5px;
+  color: var(--dim);
+}
+#sliders {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+}
+#sliders label {
+  display: flex;
+  justify-content: space-between;
+}
+#sliders output {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+#sliders input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+#copy-text {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: #04141a;
+  color: var(--bone);
+  font: inherit;
+  font-size: 16px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (orientation: landscape) {
+  #top {
+    width: min(440px, 100vw - 390px);
+  }
+}
+@media (orientation: portrait) {
+  #top {
+    top: 84px;
+  }
+}

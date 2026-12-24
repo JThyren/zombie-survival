@@ -2,9 +2,18 @@
 
 *Emberglyph is a working title.*
 
-A neon fantasy action game for phones. One thumb steers a hooded mage; the
-other draws runes in light to dash, jump and cast spells. **The player invents
-the runes.**
+A neon fantasy parkour action game for phones, in 3D. One thumb steers; the
+other draws moves in light to jump, dash and cast spells. **The player invents
+the gestures.**
+
+There are two prototypes:
+
+- **The parkour sandbox** (`sandbox.html`) is where the game is heading: real
+  3D, a stick-figure skeleton, and movement as the main pleasure.
+- **The arena** (`index.html`) was the first version: 2D, waves of monsters,
+  levelling up and permanent upgrades. Its rules are kept to bring back once
+  moving around feels right. Everything from "Dash and Jump are different
+  tools" down describes it.
 
 ## What makes it different
 
@@ -20,17 +29,61 @@ with buttons, it is probably not the feature to build next.
 
 | Question | Decision | Why |
 | --- | --- | --- |
-| Camera | Top-down, slightly angled | One thumb can steer freely in every direction |
+| Movement | 3D parkour: crevices, walls, ledges | The first version felt flat and stiff; moving should be fun before anything else is added |
+| Order of work | Movement with a stick figure first, models later | Cheap to change while the feel is being found |
+| Camera | Follows behind by itself; high angle as an option | Both thumbs are busy, so nobody can steer it. To be settled by playing |
 | Gestures | Players draw their own shapes | The hook of the game |
 | Structure | Short runs with permanent upgrades | Suits a phone and needs less content to be fun |
 | Setting | Neon fantasy | Runes of light make the controls part of the world |
 | Joystick | Left or right, set by the player | Both hands are supported equally |
 | Platform | Web first, one HTML file | Playable on any phone straight away; can be wrapped as an app later |
 
+## The parkour sandbox
+
+### Three moves are drawn, the rest happen by themselves
+
+| Drawn | On the ground | In the air | On a wall |
+| --- | --- | --- | --- |
+| **Jump** (flick up) | Jump; held, it floats further | Flip, once per flight | Kick off to the other side |
+| **Dash** (flick right) | Burst of speed; jump out of it for the longest leap | Air dash; homes in on lanterns, which give the dash back | Dash off along it |
+| **Slide** (flick down) | Slide under beams and down ramps; jump out of it for a long leap | Dive, then roll out of the landing | |
+
+Vaulting, wall running, climbing, pulling up over ledges and rolling out of big
+falls need no gesture. They follow from where you run and how fast.
+
+### What makes it feel kinetic
+
+- **Moves are cast mid-stroke.** A flick counts after about 5 mm, before the
+  finger lifts, and one stroke can chain several: up, then right, is a jump and
+  a dash. If two shapes begin the same way, they wait for the lift instead.
+- **Flow.** Every move that leads into another adds speed, up to 40%. Stopping
+  loses it.
+- **Forgiveness.** A jump counts slightly after the edge or slightly before the
+  landing. Walls draw you in, and ledges are caught if you fall a little short.
+- **The skeleton has no recorded animations.** Each pose is worked out from
+  what the body is doing, springs carry it from one pose to the next, and hands
+  and feet are placed on the walls and edges they touch. A real character model
+  can later be hung on the same skeleton.
+
+### What the colours mean
+
+Violet: run along it. Gold: vault it. Green: climb it. Red: slide under it.
+Blue slope: slide down it.
+
+### Questions for playtesting
+
+1. Is the camera behind or from above the better one?
+2. Which feel settings are right? The menu has sliders and a button that copies them.
+3. Which move is missing? Candidates: grappling to a point, swinging on a bar,
+   grinding along an edge, a ground slam.
+4. How should fighting work at this speed? Dashing through monsters, as with
+   the lanterns, is the likely start.
+
 ## Controls
 
 - **Steering thumb:** the joystick appears wherever the thumb lands.
-- **Drawing thumb:** one stroke, one rune. It casts when the thumb lifts.
+- **Drawing thumb:** one stroke, one rune. In the arena it casts when the thumb
+  lifts; in the sandbox, as soon as the shape is clear.
 - **Time slows while drawing** a longer shape, so a spiral is usable in a
   crowd. Quick flicks finish before the slowdown begins and stay instant.
 - **Sparks fire on their own** at the nearest monster. Both thumbs are busy.
@@ -109,10 +162,12 @@ pink, red or violet**. All art and sound is generated in code.
 
 Roughly in order of how much each would add:
 
-1. **Playtest the runes.** Which shapes do people choose? Which get misread?
-2. **Combos.** Two runes in quick succession become something new, such as
+1. **Settle the movement** in the sandbox, then bring monsters, levels and
+   spells from the arena into it.
+2. **Playtest the runes.** Which shapes do people choose? Which get misread?
+3. **Combos.** Two runes in quick succession become something new, such as
    Jump then Nova for a meteor slam.
-3. **More places.** A second arena with its own monsters and boss.
-4. **Relics.** Rare finds that change how a rune behaves.
-5. **Music** that builds with the crowd.
-6. **Phone app.** Wrap the build for the App Store and Google Play.
+4. **Character and world models**, once the moves they need are known.
+5. **Relics.** Rare finds that change how a rune behaves.
+6. **Music** that builds with the crowd.
+7. **Phone app.** Wrap the build for the App Store and Google Play.
